@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="auth-wrap reveal">
+  <div class="auth-card">
+    <h1>Create Account</h1>
+    <p class="muted">Join BookFinder+ to save books and track your reading interests.</p>
+
+    <form method="post" class="auth-form">
+      <label for="email">Email</label>
+      <input id="email" type="email" name="email" required>
+
+      <label for="username">Username</label>
+      <input id="username" type="text" name="username" required>
+
+      <label for="password">Password</label>
+      <input id="password" type="password" name="password" required>
+
+      <button class="btn" type="submit">Sign Up</button>
+    </form>
+
+    <p class="muted center">Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero reveal">
+  <div class="hero-copy">
+    <p class="eyebrow">Smart Book Discovery</p>
+    <h1>Find the right book, best price, and free access in one search.</h1>
+    <p class="subtext">
+      Compare live listings across platforms, detect open-access versions, and build a personalized watchlist.
+    </p>
+  </div>
+
+  <form class="search-panel" method="post" action="{{ url_for('search') }}" id="searchPanel">
+    <div class="search-row">
+      <select name="search_type" aria-label="Search type">
+        <option value="title">Title</option>
+        <option value="author">Author</option>
+        <option value="isbn">ISBN</option>
+      </select>
+      <input type="text" name="query" placeholder="Search books by title, author, or ISBN" required>
+      <button type="submit" class="btn">Search</button>
+    </div>
+  </form>
+</section>
+
+<section class="section reveal">
+  <div class="section-head">
+    <h2>Trending Books</h2>
+    <p>Fresh picks from global book APIs.</p>
+  </div>
+
+  <div class="book-grid">
+    {% for book in trending_books %}
+      <article class="book-card hover-lift">
+        <img src="{{ book.thumbnail or 'https://via.placeholder.com/320x480?text=No+Cover' }}" alt="{{ book.title }} cover" loading="lazy" decoding="async">
+        <div class="book-card-body">
+          <h3>{{ book.title }}</h3>
+          <p class="muted">{{ book.author }}</p>
+          <a href="{{ url_for('book_details', book_ref=book.book_ref) }}" class="text-link">View details</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="section-head">
+    <h2>Browse by Genre</h2>
+    <p>Curated categories to kickstart your search.</p>
+  </div>
+
+  <div class="genre-grid">
+    {% for genre in genres %}
+      <form method="post" action="{{ url_for('search') }}" class="genre-card hover-lift">
+        <input type="hidden" name="search_type" value="title">
+        <input type="hidden" name="query" value="{{ genre }} books">
+        <button type="submit">{{ genre }}</button>
+      </form>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

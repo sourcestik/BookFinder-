@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="section reveal">
+  <div class="profile-card">
+    <div>
+      <p class="eyebrow">Account Dashboard</p>
+      <h1>{{ user.username }}</h1>
+      <p class="muted">{{ user.email }}</p>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-box">
+        <span>{{ items|length }}</span>
+        <p>Saved Books</p>
+      </div>
+      <div class="stat-box">
+        <span>{{ recent_searches|length }}</span>
+        <p>Recent Searches</p>
+      </div>
+      <div class="stat-box">
+        <span>{{ recommendations|length }}</span>
+        <p>Recommendations</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="section-head">
+    <h2>Recent Searches</h2>
+  </div>
+
+  {% if recent_searches %}
+    <div class="chip-row">
+      {% for q in recent_searches %}
+        <form method="post" action="{{ url_for('search') }}">
+          <input type="hidden" name="query" value="{{ q }}">
+          <input type="hidden" name="search_type" value="title">
+          <button type="submit" class="chip action-chip">{{ q }}</button>
+        </form>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">No recent searches yet.</div>
+  {% endif %}
+</section>
+
+<section class="section reveal">
+  <div class="section-head">
+    <h2>Recommended for You</h2>
+  </div>
+
+  {% if recommendations %}
+    <div class="book-grid compact">
+      {% for book in recommendations %}
+        <article class="book-card hover-lift">
+          <img src="{{ book.thumbnail or 'https://via.placeholder.com/280x420?text=No+Cover' }}" alt="{{ book.title }}" loading="lazy" decoding="async">
+          <div class="book-card-body">
+            <h3>{{ book.title|shorten(60) }}</h3>
+            <p class="muted">{{ book.author|shorten(45) }}</p>
+            <a class="text-link" href="{{ url_for('book_details', book_ref=book.book_ref) }}">Open</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">Save books to your watchlist to unlock personalized recommendations.</div>
+  {% endif %}
+</section>
+{% endblock %}

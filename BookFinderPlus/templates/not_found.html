@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="section reveal">
+  <div class="empty-state">
+    <h1>404</h1>
+    <p>We could not find that page.</p>
+    <a href="{{ url_for('index') }}" class="btn">Back to Home</a>
+  </div>
+</section>
+{% endblock %}

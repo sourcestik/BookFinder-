@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="auth-wrap reveal">
+  <div class="auth-card">
+    <h1>Welcome Back</h1>
+    <p class="muted">Log in to access your watchlist and recommendations.</p>
+
+    <form method="post" class="auth-form">
+      <label for="identity">Email or Username</label>
+      <input id="identity" type="text" name="identity" required>
+
+      <label for="password">Password</label>
+      <input id="password" type="password" name="password" required>
+
+      <button class="btn" type="submit">Login</button>
+    </form>
+
+    <p class="muted center">No account yet? <a href="{{ url_for('signup') }}">Create one</a></p>
+  </div>
+</section>
+{% endblock %}
